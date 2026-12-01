@@ -249,8 +249,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   <div class="sub-h"><div><p class="lab">플레이 영상</p><h2>실제 한 판의 흐름</h2></div></div>
   <div class="player">
-    <video controls preload="metadata" playsinline poster="assets/img/poster_gameplay.jpg">
-      <source src="assets/video/blindspot_gameplay.mp4" type="video/mp4">
+    <video controls preload="metadata" playsinline poster="assets/img/poster_gameplay.jpg?v=2">
+      <source src="assets/video/blindspot_gameplay_v2.mp4" type="video/mp4">
     </video>
     <div class="cap"><span>메인 메뉴에서 바로 시작한 실제 플레이 · 술래 시점 카운트다운 → 엄폐물 사이 탈출 → 술래 승리, 저격수 시점 조준경 사격</span><span>01:04</span></div>
   </div>
@@ -323,12 +323,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 const shots=[
  ['menu_main','메인 메뉴','감시탑 키 아트 위 왼쪽 760px 작전 패널'],
  ['lobby','로비','역할 배정과 매치 설정, 혼자면 AI 술래가 참가'],
- ['countdown','카운트다운','5초 칸 게이지와 역할 브리핑'],
- ['engage','작전 개시','라운드 시작 연출과 전술 HUD'],
- ['hud','진행 중 HUD','레이더 · 목표 · 체력 VIT-01 · 탄약 MAG'],
- ['scope','조준경','레이저 거리계 RNG · RDS 표시, 조준 중 HUD 숨김'],
- ['seeker_hit','명중','실제 투사체 탄도와 빨간 탄도선, 피격 연출'],
- ['result','결과 화면','작전 보고 · 매치 점수 · 다음 라운드']];
+ ['loading','작전 구역 로딩','LAN 세션 연결과 맵 로딩 진행 표시'],
+ ['countdown','카운트다운','술래 시점, 5초 칸 게이지와 목표 브리핑'],
+ ['run','술래 이동','엄폐물 사이를 끊어 달리며 감시탑을 향해 전진'],
+ ['tower','감시탑 아래','저격수가 내려다볼 수 없는 탑 아래 사각지대'],
+ ['result','결과 화면','술래 승리 · 등대 도달과 매치 점수'],
+ ['overview','저격수 시점','감시탑에서 내려다본 회랑과 전술 HUD'],
+ ['scope','조준경','레이저 거리계 RNG · RDS, 조준 중 HUD 숨김'],
+ ['kill','명중','실제 투사체 탄도, 처치 확인과 사망 연출']];
 const gal=document.getElementById('gal');
 gal.innerHTML=shots.map(s=>`<figure><img src="assets/img/${s[0]}.jpg" alt="${s[1]}: ${s[2]}"><figcaption><b>${s[1]}</b>${s[2]}</figcaption></figure>`).join('');
 const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*(f.offsetWidth+14),behavior:'smooth'})};
